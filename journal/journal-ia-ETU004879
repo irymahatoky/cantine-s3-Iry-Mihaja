@@ -1,0 +1,22 @@
+# Journal IA : ETU004677
+
+> Copiez ce fichier dans `journal/` sous le nom `journal-ia-ETU<numéro>.md`.
+> L'IA est autorisée **à condition d'être déclarée ici**. Un usage non déclaré est sanctionné par une note négative.
+> Aucun usage d'IA ? Écrivez « Aucun usage d'IA » dans la section ci-dessous et gardez le fichier.
+
+- **Nom et prénom** : ANDRIAMANANTENA Iry Mahatoky
+- **Numéro d'étudiant** : ETU004879
+
+## Usages de l'IA
+
+Une ligne par demande.
+
+| N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
+|---|---|---|---|---|---|---|
+| 1 |18 dec 2026 | chatgpt|comment on compare deux date sur leur jour | %r : signe - si $fin est avant $debut | j'ai vérifié avec des données de R3 et R4|66fc57f |
+| 2 |18 dec 2026 |chatgpt |comment ajouter un jour à une date |utiliser modify('+1 day') | verification dans la boucle de R4 | 176cc22|
+
+## Bilan personnel
+
+- Une réponse de l'IA que j'ai trouvée fausse ou incomplète, et comment je l'ai vu :
+- Une partie de mon code que je sais expliquer sans l'aide de l'IA :

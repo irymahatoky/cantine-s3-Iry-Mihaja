@@ -14,13 +14,13 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-|18 dec 2026 | R3 |66fc57f| | |
-|18 dec 2026 | R4 |176cc22 | | |
+|18 dec 2026 | R3 |66fc57f| client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-03-02 » au « 2026-03-02 »| |
+|18 dec 2026 | R4 |176cc22 |client « Rakoto » ; menu classique ; couverts « 10 » ; du « 2026-03-11 » au « 2026-03-11 » | |
 | | | | | |
 
 ## Difficultés rencontrées
 
-comparer les dâtes
+comparer les dâtes. J'ai eu un peu de mal sur la boucle de la regle R4
 
 ## Apprentissages
 
