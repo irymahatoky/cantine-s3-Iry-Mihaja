@@ -1,4 +1,4 @@
-# Journal IA : ETU<numéro>
+# Journal IA : ETU004677
 
 > Copiez ce fichier dans `journal/` sous le nom `journal-ia-ETU<numéro>.md`.
 > L'IA est autorisée **à condition d'être déclarée ici**. Un usage non déclaré est sanctionné par une note négative.

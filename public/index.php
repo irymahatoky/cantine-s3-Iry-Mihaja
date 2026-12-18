@@ -89,6 +89,38 @@ if ($couverts === false || $couverts < 1 || $couverts > 50) {
         $afficher('R1 : Le menu sélectionné n’existe pas.', 'erreur');
         return;
     }
+     // R2 : Vérification de la date de début
+    $debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
+
+    if ($debut === false || $debut->format('Y-m-d') !== $dateDebut) {
+        $afficher('R2 : La date de début est invalide.', 'erreur');
+        return;
+    }
+
+    // Vérification de la date de fin
+    $fin = DateTime::createFromFormat('!Y-m-d', $dateFin);
+
+    if ($fin === false || $fin->format('Y-m-d') !== $dateFin) {
+        $afficher('R2 : La date de fin est invalide.', 'erreur');
+        return;
+    }
+
+    // Vérifier que la date de fin est après ou égale à la date de début
+    if ($fin < $debut) {
+        $afficher('R2 : La date de fin doit être supérieure ou égale à la date de début.', 'erreur');
+        return;
+    }
+
+
+
+    // Vérifier que la réservation ne dépasse pas 5 jours
+    $ecart = (int) $debut->diff($fin)->format('%r%a');
+
+    if ($ecart > 4) {
+        $afficher('R2 : La réservation ne peut pas dépasser 5 jours.', 'erreur');
+        return;
+    }
+    
 
     $afficher('R1 : Toutes les saisies sont correctes.', 'succes');
 
