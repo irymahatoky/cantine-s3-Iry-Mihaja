@@ -120,6 +120,22 @@ if ($couverts === false || $couverts < 1 || $couverts > 50) {
         $afficher('R2 : La réservation ne peut pas dépasser 5 jours.', 'erreur');
         return;
     }
+
+    // R3 : Vérification de la date du jour
+    $jour = DateTime::createFromFormat('!Y-m-d', $dateJour);
+
+    if ($jour === false || $jour->format('Y-m-d') !== $dateJour) {
+        $afficher('R2 : La date du jour est invalide.', 'erreur');
+        return;
+    }
+
+    // Vérifier que Le premier jour doit tomber au moins 2 jours après la date du jour
+    $delai = (int) $jour->diff($debut)->format('%r%a');
+
+    if ($delai < 2) {
+        $afficher('R2 : Le premier jour doit tomber au moins 2 jours après la date du jour.', 'erreur');
+        return;
+    }
     
 
     $afficher('R1 : Toutes les saisies sont correctes.', 'succes');
