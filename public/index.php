@@ -22,6 +22,78 @@ Flight::route('GET /', function () {
     ]);
 });
 
+
+Flight::route('POST /reserver', function() {
+
+    $pdo = Database::connexion();
+
+    // 1. Récupération des valeurs du formulaire
+    $donnees = Flight::request()->data->getData();
+    $client = trim($donnees['client'] ?? '');
+    $menu = trim($donnees['menu'] ?? '');
+    $couvertsTexte = trim($donnees['couverts'] ?? '');
+    $dateDebut = $donnees['date_debut'] ?? '';
+    $dateFin = $donnees['date_fin'] ?? '';
+    $dateJour = $donnees['date_jour'] ?? '2026-03-02';
+
+    // Valeurs à conserver dans le formulaire
+    $saisie = [
+        'client' => $client,
+        'menu' => $menu,
+        'couverts' => $couvertsTexte,
+        'date_debut' => $dateDebut,
+        'date_fin' => $dateFin,
+        'date_jour'=> $dateJour
+    ];
+
+    // Fonction pour réafficher la page
+    $afficher = function($message, $type) use ($pdo, $saisie, $dateJour) {
+
+        Flight::render('accueil', [
+            'reservations' => $pdo->query(
+                'SELECT * FROM reservations ORDER BY date_debut, id'
+            )->fetchAll(),
+
+            'menus' => $pdo->query(
+                'SELECT code, libelle, prix FROM menus ORDER BY prix'
+            )->fetchAll(),
+
+            'message' => $message,
+            'type' => $type,
+            'saisie' => $saisie,
+            'dateJour' => $dateJour
+        ]);
+    };
+  // R1 : Vérifier ny alavan'ny nom
+$longueurNom = mb_strlen($client, 'UTF-8');
+
+if ($longueurNom < 1 || $longueurNom > 40) {
+    $afficher('R1 : Le nom doit contenir entre 1 et 40 caractères.', 'erreur');
+    return;
+}
+
+// Vérification des couverts
+$couverts = filter_var($couvertsTexte, FILTER_VALIDATE_INT);
+
+if ($couverts === false || $couverts < 1 || $couverts > 50) {
+    $afficher('R1 : Le nombre de couverts doit être un entier entre 1 et 50.', 'erreur');
+    return;
+}
+
+    // Vérification du menu dans la base
+    $req = $pdo->prepare('SELECT COUNT(*) FROM menus WHERE code = ?');
+    $req->execute([$menu]);
+
+    if ($req->fetchColumn() == 0) {
+
+        $afficher('R1 : Le menu sélectionné n’existe pas.', 'erreur');
+        return;
+    }
+
+    $afficher('R1 : Toutes les saisies sont correctes.', 'succes');
+
+});
+
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
 Flight::start();
