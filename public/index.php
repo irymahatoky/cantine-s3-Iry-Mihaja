@@ -142,6 +142,32 @@ if ($couverts === false || $couverts < 1 || $couverts > 50) {
 
 });
 
+//R4 - verification de la disponibilite
+$capaciteMax = 120;
+
+// On parcourt chaque jour de la période demandée
+$jourCourant = clone $debut;
+
+while ($jourCourant <= $fin) {
+    $dateCourante = $jourCourant->format('Y-m-d');
+
+    $dejaReserves = 0;
+    foreach ($reservations as $r) {
+        if ($r['statut'] === 'confirmee'
+            && $r['date_debut'] <= $dateCourante
+            && $r['date_fin'] >= $dateCourante) {
+            $dejaReserves += $r['couverts'];
+        }
+    }
+
+    if ($dejaReserves + $couverts > $capaciteMax) {
+        $afficher("R4 : Pas assez de places le $dateCourante.", 'erreur');
+        return;
+    }
+
+    $jourCourant->modify('+1 day');
+}
+
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
 Flight::start();
