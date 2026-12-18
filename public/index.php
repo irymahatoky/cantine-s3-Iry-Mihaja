@@ -125,7 +125,7 @@ if ($couverts === false || $couverts < 1 || $couverts > 50) {
     $jour = DateTime::createFromFormat('!Y-m-d', $dateJour);
 
     if ($jour === false || $jour->format('Y-m-d') !== $dateJour) {
-        $afficher('R2 : La date du jour est invalide.', 'erreur');
+        $afficher('R3 : La date du jour est invalide.', 'erreur');
         return;
     }
 
@@ -133,22 +133,19 @@ if ($couverts === false || $couverts < 1 || $couverts > 50) {
     $delai = (int) $jour->diff($debut)->format('%r%a');
 
     if ($delai < 2) {
-        $afficher('R2 : Le premier jour doit tomber au moins 2 jours après la date du jour.', 'erreur');
+        $afficher('R3 : Le premier jour doit tomber au moins 2 jours après la date du jour.', 'erreur');
         return;
     }
     
+    //R4 - verification de la disponibilite
+    $capaciteMax = 120;
 
-    $afficher('R1 : Toutes les saisies sont correctes.', 'succes');
+    $reservations = $pdo->query("SELECT * FROM reservations WHERE statut = 'confirmee'")->fetchAll();
 
-});
+    // On parcourt chaque jour de la période demandée
+    $jourCourant = clone $debut;
 
-//R4 - verification de la disponibilite
-$capaciteMax = 120;
-
-// On parcourt chaque jour de la période demandée
-$jourCourant = clone $debut;
-
-while ($jourCourant <= $fin) {
+    while ($jourCourant <= $fin) {
     $dateCourante = $jourCourant->format('Y-m-d');
 
     $dejaReserves = 0;
@@ -167,6 +164,29 @@ while ($jourCourant <= $fin) {
 
     $jourCourant->modify('+1 day');
 }
+
+ // Enregistrement de la réservation
+   $insertion = $pdo->prepare(
+        "INSERT INTO reservations
+            (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
+         VALUES
+            (:client, :menu, :couverts, :date_debut, :date_fin, :montant, 'confirmee', :date_reservation)"
+    );
+    $insertion->execute([
+        ':client'           => $client,
+        ':menu'             => $menu,
+        ':couverts'         => $couverts,
+        ':date_debut'       => $dateDebut,
+        ':date_fin'         => $dateFin,
+        ':montant'          => 0,          
+        ':date_reservation' => $dateJour,
+    ]);
+
+    $saisie = ['date_jour' => $dateJour];
+    $afficher('Réservation enregistrée avec succès.', 'succes');
+
+});
+
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
